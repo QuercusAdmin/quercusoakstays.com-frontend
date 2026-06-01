@@ -1,9 +1,9 @@
 module.exports = {
     
-    // baseUrl : "http://localhost:3837/api/v1/",
-    baseUrl : "https://quercusoakstays-com-backend.onrender.com/api/v1/",
-    backendIP : "https://quercusoakstays-com-backend.onrender.com",
-    // backendIP : "http://localhost:3837",
+    baseUrl : "http://localhost:3837/api/v1/",
+    // baseUrl : "https://quercusoakstays-com-backend.onrender.com/api/v1/",
+    // backendIP : "https://quercusoakstays-com-backend.onrender.com",
+    backendIP : "http://localhost:3837",
     frontendURL : "http://localhost:3000/",
     AXIOS_APIKEY : '68e3bfe2bc127e61cc01e2e3f3f029704b0a',   
     SUCCESS:200,

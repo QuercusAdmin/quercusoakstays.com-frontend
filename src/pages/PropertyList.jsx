@@ -12,6 +12,11 @@ import { useNavigate, } from 'react-router-dom';
 import moment from 'moment'
 import { useLocation } from 'react-router-dom';
 import { FaChevronDown } from "react-icons/fa";
+import { Swiper, SwiperSlide } from "swiper/react"
+import { Pagination, Navigation, Autoplay } from "swiper/modules"
+import "swiper/css"
+import "swiper/css/pagination"
+import "swiper/css/navigation"
 import {  FiHome, FiMapPin, FiMap, FiCompass, FiEye, FiGrid, FiTarget,FiArrowUpRight, FiPlus, FiTrash2, FiCheckCircle, FiUploadCloud, FiHelpCircle, FiRefreshCw, FiDollarSign, FiTrendingUp, FiActivity, FiSettings, FiTool,FiUsers, FiUserCheck, FiSmile, FiStar, FiAward, FiShield, FiSpeaker, FiMonitor, FiGift} from "react-icons/fi";
 
   const coreValues = [
@@ -181,6 +186,67 @@ export default function PropertyList() {
   const [phone,setPhone]=useState("");
   const [name,setName]=useState("");
   const navigate = useNavigate();
+  const [selectedTestimonial, setSelectedTestimonial] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [testimonials, setTestimonials] = useState([]);
+  const [amenities ,setAmenities]=useState([])
+  const [stats ,setStats]=useState({})
+
+   useEffect(() => {
+    getConfigurationSettingsCall();
+    getGuestTestimonialsCall();
+  }, []);
+
+
+  const getConfigurationSettingsCall=async()=>{
+    
+      try {
+        const response = await axios.get(`${baseUrl}configuration/get`,{
+            headers: {"Content-Type":"application/json" }})
+
+        if (response.status === 200) {
+
+          let result = response?.data?.data?.[0]?.amenities
+          let result2 = response?.data?.data?.[0]?.stats
+          setAmenities(result)
+          setStats(result2)
+
+        }
+      
+     
+      } catch (err) {
+
+       console.log("errr properrty get",err)
+ 
+      }
+
+    
+  }
+
+  const getGuestTestimonialsCall=async()=>{
+    
+      try {
+        const response = await axios.get(`${baseUrl}testimonial/get?type=partner`,{
+            headers: {"Content-Type":"application/json" }})
+
+        if (response.status === 200) {
+
+          let result = response?.data?.data
+          setTestimonials(result)
+
+        }
+      
+     
+      } catch (err) {
+
+       console.log("errr properrty get",err)
+ 
+      }
+
+    
+  }
+  
+
 
   const handleNestedChange = (parent, field, value) => {
     setPropertyData(prev => ({
@@ -463,6 +529,17 @@ export default function PropertyList() {
       }
     }, 100); 
   };
+
+  const openModal = (testimonial) => {
+    setSelectedTestimonial(testimonial);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedTestimonial(null);
+  };
+  
 
   return (
     <>
@@ -784,6 +861,132 @@ export default function PropertyList() {
         </div>
       </div>
 
+      {/* Partner Review*/}
+
+        <div className="container-xxl py-5 wow fadeInUp" data-wow-delay="0.01s" id="guest-testimonials">
+          <div className="container">
+            <div className="text-center">
+              <h6 className="section-title bg-white text-center text-primary px-3">
+                Partner Testimonials
+              </h6>
+              <h1 className="mb-5">Our Partners Say!!!</h1>
+            </div>
+
+            <div className="testimonial-carousel-wrapper">
+
+              {testimonials.length > 0 && (
+
+
+
+              <Swiper
+                modules={[Pagination, Autoplay]}
+                spaceBetween={20}
+                slidesPerView={3}
+                loop={true}
+                pagination={{ clickable: true }}
+                autoplay={{
+                  delay: 3000,
+                  disableOnInteraction: false,
+                }}
+                speed={1000}
+                breakpoints={{
+                  0: { slidesPerView: 1 },
+                  600: { slidesPerView: 2 },
+                  1000: { slidesPerView: 3 },
+                }}
+              >
+              {testimonials.map((t,index) => (
+                <SwiperSlide key={`loc-${index}`}>
+
+                    <div key={`${t._id}-${index}`} className="item" style={{ paddingTop: 40 }}>
+                      <div
+                        style={{
+                          background: "#f7f5f2",
+                          borderRadius: 14,
+                          padding: "0 22px 24px",
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "center",
+                          textAlign: "center",
+                          position: "relative",
+                          minHeight: "250px"
+                        }}
+                      >
+                        <div style={{ position: "absolute", top: -40 }}>
+                          <img
+                            src={t.avatar}
+                            alt={t.name}
+                            style={{
+                              width: 80,
+                              height: 80,
+                              borderRadius: "50%",
+                              objectFit: "cover",
+                              border: "3px solid #fff",
+                              boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
+                            }}
+                          />
+                        </div>
+
+                        <div style={{ height: 56 }} />
+
+
+                        <div style={{ display: "flex", gap: "2px", marginBottom: 10 }}>
+                          {[1, 2, 3, 4, 5].map((starIndex) => {
+                            const fillValue = Math.max(0, Math.min(1, t.rating - (starIndex - 1)));
+                            const fillPercent = fillValue * 100;
+
+                            return (
+                              <svg
+                                key={starIndex}
+                                viewBox="0 0 24 24"
+                                style={{ width: "18px", height: "18px" }}
+                              >
+                                <defs>
+                                  <linearGradient id={`grad-${t._id}-${starIndex}`}>
+                                    <stop offset={`${fillPercent}%`} stopColor="#FFD700" />
+                                    <stop offset={`${fillPercent}%`} stopColor="#ccc" />
+                                  </linearGradient>
+                                </defs>
+                                <path
+                                  fill={`url(#grad-${t._id}-${starIndex})`}
+                                  d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"
+                                />
+                              </svg>
+                            );
+                          })}
+                          <span style={{ fontSize: "14px", marginLeft: "5px", fontWeight: "bold", color: "#555" }}>
+                          </span>
+                        </div>
+
+                        <p style={{ fontSize: 13.5, color: "#555", lineHeight: 1.8, marginBottom: 14 }}>
+                          {t.text?.substring(0, 145)}...{" "}
+                          <span 
+                            onClick={() => openModal(t)} 
+                            style={{ color: "var(--primary)", fontWeight: 600, cursor: "pointer" }}>
+                            Read More
+                          </span>
+                        </p>
+
+                        <div style={{ fontWeight: 700, fontSize: 14, color: "var(--primary)", marginBottom: 2 }}>
+                          {t.name}
+                        </div>
+                        <div style={{ fontSize: 11, color: "var(--primary)", opacity: 0.8 }}>
+                           {t?.tag?.substring(0,1)?.toUpperCase() + t?.tag?.substring(1)}, {t.propertyId?.title}
+                        </div>
+                      </div>
+                    </div>
+
+                  <div style={{ paddingBottom: 40 }}></div>
+                </SwiperSlide>
+              ))}
+              </Swiper>
+
+
+              )}
+            </div>
+          </div>
+        </div> 
+
       {/* Banner */}
 
       <div className="container-xxl py-5 wow fadeInUp" style={zoomStyle2}  data-wow-delay="0.02s" >
@@ -999,8 +1202,30 @@ export default function PropertyList() {
           </div>
 
         </div>
+
+
       </div>
-    
+            {isModalOpen && selectedTestimonial && (
+          <div className="modal-overlay" onClick={closeModal}>
+            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+              <button onClick={closeModal} className="close-btn">&times;</button>
+              
+              <div style={{ textAlign: "center" }}>
+                <img 
+                  src={selectedTestimonial.avatar} 
+                  alt={selectedTestimonial.name} 
+                  style={{ width: 100, height: 100, borderRadius: "50%", marginBottom: 15, border: "3px solid var(--primary)" }}
+                />
+                <h4 style={{ color: "var(--primary)", marginBottom: 5 }}>{selectedTestimonial.name}</h4>
+                <p style={{ fontSize: 13, color: "#888", marginBottom: 20 }}>{selectedTestimonial.property}</p>
+                
+                <p style={{ fontSize: 15, color: "#444", lineHeight: 1.8, textAlign: "left" }}>
+                  {selectedTestimonial.text} 
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
 
       <Footer />
     </>

@@ -1682,7 +1682,7 @@ function Properties() {
   };
 
   const drawerStyle = {
-    position: "fixed", top: 0, right: 0, bottom: 0, width: "min(340px, 90vw)",
+    position: "fixed", top: 45, right: 0, bottom: 0, width: "min(340px, 90vw)",
     background: "#faf8f4", zIndex: 50, padding: "28px 24px",
     overflowY: "auto",
     transform: drawerOpen ? "translateX(0)" : "translateX(100%)",

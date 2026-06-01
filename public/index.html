@@ -169,38 +169,31 @@
 
           // Sticky Navbar
 
-          $(window).scroll(function () {
-            var screenWidth = window.innerWidth;
+          var handleStickyNavbar = function () {
+            if (window.location.pathname === '/') {
+                var screenWidth = window.innerWidth;
+                var scrollTop = $(window).scrollTop();
 
-            if (screenWidth < 992) {
-                $('.navbar').addClass('sticky-top shadow-sm');
-                $('.navbar').css('margin-top', '0');
-            } else {
-                if ($(this).scrollTop() > 45) {
+                if (screenWidth < 992) {
                     $('.navbar').addClass('sticky-top shadow-sm');
                     $('.navbar').css('margin-top', '0');
                 } else {
-                    $('.navbar').removeClass('sticky-top shadow-sm');
-                    $('.navbar').css('margin-top', '45px');
+                    if (scrollTop > 45) {
+                        $('.navbar').addClass('sticky-top shadow-sm');
+                        $('.navbar').css('margin-top', '0');
+                    } else {
+                        $('.navbar').removeClass('sticky-top shadow-sm');
+                        $('.navbar').css('margin-top', '45px');
+                    }
                 }
-            }
-        });
-
-        $(window).resize(function () {
-            var screenWidth = window.innerWidth;
-            if (screenWidth < 992) {
-                $('.navbar').addClass('sticky-top shadow-sm');
-                $('.navbar').css('margin-top', '0');
             } else {
-                if ($(this).scrollTop() > 45) {
-                    $('.navbar').addClass('sticky-top shadow-sm');
-                    $('.navbar').css('margin-top', '0');
-                } else {
-                    $('.navbar').removeClass('sticky-top shadow-sm');
-                    $('.navbar').css('margin-top', '45px');
-                }
+                // $('.navbar').addClass('sticky-top shadow-sm');
+                $('.navbar').css('margin-top', '0');
             }
-        });
+          };
+
+          $(window).scroll(handleStickyNavbar);
+          $(window).resize(handleStickyNavbar);
           
           // Dropdown on mouse hover
           const $dropdown = $(".dropdown");

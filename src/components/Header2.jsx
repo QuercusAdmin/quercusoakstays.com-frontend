@@ -137,21 +137,54 @@ function  Header2() {
           Home
         </HashLink>
 
+        {
+          window.location.pathname === '/list-property' ? 
+          
+                  
+            <HashLink
+              smooth
+              to={'/about'}
+              scroll={(el) =>
+                el.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                  inline: "nearest",
+                })
+              }
+              className="nav-item nav-link1 nav-customn"
+            >
+              About
+            </HashLink>
+          
+          : 
 
-        <HashLink
-          smooth
-          to={window.location.pathname === '/list-property' ? '/about' : '/#about'}
-          scroll={(el) =>
-            el.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-              inline: "nearest",
-            })
-          }
-          className="nav-item nav-link1 nav-customn"
-        >
-          About
-        </HashLink>
+            <HashLink
+              smooth
+              to="/#about"
+              className="nav-item nav-link1 nav-customn"
+              scroll={(el) => {
+
+                const headerOffset = 60;
+                const elementPosition = el.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                  top: offsetPosition,
+                  behavior: "smooth"
+                });
+              }}
+              onClick={() => {
+                const navbar = document.getElementById('navbarCollapse');
+                if (navbar && navbar.classList.contains('show')) {
+                  navbar.classList.remove('show');
+                }
+              }}
+            >
+              About
+            </HashLink>
+        }
+
+
 
         <HashLink
           smooth
@@ -167,29 +200,87 @@ function  Header2() {
         >
           Properties
         </HashLink>
-
-         {/* <HashLink
+        <HashLink
           smooth
-          to={'/#gallery'}
-          scroll={(el) =>
-            el.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-              inline: "nearest",
-            })
-          }
+          to="/#locations"
           className="nav-item nav-link1 nav-customn"
+          scroll={(el) => {
+         
+              const headerOffset = 100;
+              const elementPosition = el.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+              });
+
+          }}
+          onClick={() => {
+            const navbar = document.getElementById('navbarCollapse');
+            if (navbar && navbar.classList.contains('show')) {
+              navbar.classList.remove('show');
+            }
+          }}
         >
-          Gallery
-        </HashLink> */}
+          Locations
+        </HashLink>
+        <HashLink
+          smooth
+          to="/#experience"
+          className="nav-item nav-link1 nav-customn"
+          scroll={(el) => {
+         
+              const headerOffset = -1300;
+              const elementPosition = el.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+              });
+
+          }}
+          onClick={() => {
+            const navbar = document.getElementById('navbarCollapse');
+            if (navbar && navbar.classList.contains('show')) {
+              navbar.classList.remove('show');
+            }
+          }}
+        >
+          Experiences
+        </HashLink>
+
+
         <HashLink
           smooth
           to="/#gallery"
-          scroll={scrollWithOffset} 
           className="nav-item nav-link1 nav-customn"
+          scroll={(el) => {
+         
+              const headerOffset = -1300;
+              const elementPosition = el.getBoundingClientRect().top;
+              const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+              });
+
+          }}
+          onClick={() => {
+            const navbar = document.getElementById('navbarCollapse');
+            if (navbar && navbar.classList.contains('show')) {
+              navbar.classList.remove('show');
+            }
+          }}
         >
           Gallery
         </HashLink>
+
+
+
+
         <HashLink
             smooth
             to={{

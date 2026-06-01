@@ -187,7 +187,11 @@ function  Header() {
                   }}
                 >About</a>
 
-              }
+              } 
+
+              
+
+    
 
 
               <HashLink
@@ -204,8 +208,56 @@ function  Header() {
                >
                  Properties
                </HashLink>
-              {/* <a href='/properties' className="nav-item nav-link nav-customn"
-              >Properties</a> */}
+              <a href='/#locations' className="nav-item nav-link nav-customn"
+                onClick={(e) => {
+
+                  const navbar = document.getElementById('navbarCollapse');
+                  if (navbar && navbar.classList.contains('show')) {
+                    navbar.classList.remove('show');
+                  }
+
+                  if (window.location.pathname === '/') {
+                    e.preventDefault();
+                    const element = document.getElementById('locations');
+                    if (element) {
+                      const headerOffset = 60; 
+                      const elementPosition = element.getBoundingClientRect().top;
+                      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                      window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                      });
+                    }
+                  }
+                }}
+              >Locations</a>
+
+              <a href='/#experience' className="nav-item nav-link nav-customn"
+                onClick={(e) => {
+
+                  const navbar = document.getElementById('navbarCollapse');
+                  if (navbar && navbar.classList.contains('show')) {
+                    navbar.classList.remove('show');
+                  }
+
+                  if (window.location.pathname === '/') {
+                    e.preventDefault();
+                    const element = document.getElementById('experience');
+                    if (element) {
+                      const headerOffset = 60; 
+                      const elementPosition = element.getBoundingClientRect().top;
+                      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                      window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                      });
+                    }
+                  }
+                }}
+              >Experiences</a>
+
 
               <a href='/#gallery' className="nav-item nav-link nav-customn"
                 onClick={(e) => {
@@ -219,7 +271,7 @@ function  Header() {
                     e.preventDefault();
                     const element = document.getElementById('gallery');
                     if (element) {
-                      const headerOffset = 50; 
+                      const headerOffset = 60; 
                       const elementPosition = element.getBoundingClientRect().top;
                       const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 

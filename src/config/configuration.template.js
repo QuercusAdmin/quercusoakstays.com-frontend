@@ -1,7 +1,8 @@
 module.exports = {
     
-    baseUrl : "https://api*************************in/api/v1",
-    backendIP : "https://api*************************in/",
+    baseUrl : "http://localhost:3837/api/v1/",
+    backendIP : "http://localhost:3837",
+    frontendURL : "http://localhost:3000/",
     AXIOS_APIKEY : '',   
     SUCCESS:200,
     MARQUEE_COUNT:12,
@@ -14,7 +15,7 @@ module.exports = {
     TRUSTEDBY_COUNT:50,
     EMAIL_REGEX:/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
     NEWS_LETTER:"newsletter",
-    NON_STEALTH_ROUTE:"/bmsdelhihm",
+    NON_STEALTH_ROUTE:"",
     COMPANY_FACEBOOK_HANDLE_URL:"",
     COMPANY_LINKEDIN_HANDLE_URL:"",
     COMPANY_INSTAGRAM_HANDLE_URL:"",
@@ -22,57 +23,18 @@ module.exports = {
     COMPANY_X_HANDLE_URL:"",
     COMPANY_DISCORD_HANDLE_URL:"",
     BOOK_DEMO_URL : "",
-    APPLE_APPSTORE_URL:"https://apps.apple.com/in/app/bettermystay/id6748115973",
-    GOOGLE_PLAYSTORE_URL:"https://play.google.com/store/apps/details?id=co.stayfi.bms",
-    COMPANY_NAME:"StayFi Technologies",
-    COMPANY_ADDRESS:"R-55 Ground Floor, Greater Kailash Part 1, Greater Kailash,South Delhi,New Delhi-110048",
-    COMPANY_EMAIL: "writetous@stayfi.in",
-    COMPANY_PHONE:"+91 9220567539",
-    PLATFORM_URLS : {
-        ios: "https://apps.apple.com/in/app/bettermystay/id6748115973",
-        android: "https://play.google.com/store/apps/details?id=co.stayfi.bms"
-    },
-    COMPANY_INFO:"BetterMyStay is a Registered Tradename of StayFi Technologies Pvt. Ltd. , a Company Registered in India under the Companies Act 2013.",
-    SUBSCRIPTION_DATA:[
-        {
-            "name":"Annual Plan",
-            "planType":"Yearly",
-            "planInfo":"Best Value",
-            "planPrice":499,
-            "discountedPrice":399,
-            "discount":20
-
-        },
-        {
-            "name":"Semi-Annual Plan",
-            "planType":"6 Months",
-            "planInfo":"Most Popular",
-            "planPrice":499,
-            "discountedPrice":449,
-            "discount":10
-
-        },
-        {
-            "name":"Quarterly Plan",
-            "planType":"3 Months",
-            "planInfo":"Starter's Pack",
-            "planPrice":499,
-            "discountedPrice":499,
-            "discount":0
-
-        },
-        {
-            "name":"Custom Plan",
-            "planType":"custom",
-            "planInfo":"Specially Curated",
-            "planPrice":0,
-            "discountedPrice":0,
-            "discount":0
-
-        }
-    ]
-
-
+    DEBUG_LOG : false,
+    COMPANY_PHONE : "91",
+    WHATSAPP_CHAT_NUMBER : "91",
+    WHATSAPP_LIST_MESSAGE : "Hello! I'm interested in inquiring about Hosting my property with you. Please let me know the best way to proceed. Thanks!",
+    WHATSAPP_CHAT_MESSAGE : "Hello! I'm interested in inquiring about a stay at one of your properties. Please let me know the best way to proceed with a booking. Thanks!",
+    COMPANY_NAME:"Quercus Oak Hospitality Private Limited",
+    COMPANY_ADDRESS:"Pakki Dhaang, Naag Mandir Road, Mussoorie, Dehradun, Uttarakhand - 248179",
+    RESRVATION_ADDRESS:"Khasra no 369, Raipur, Dehradun, Uttarakhand - 248008",
+    RESRVATION_PHONE : "91",
+    COMPANY_EMAIL: "connect@querusoakstays.com",
+    COMPANY_INFO: "Quercus Oak Stays is a tradename of Quercus Oak Hospitality Pvt. Ltd., a Company Registered in India under the Companies Act 2013.",
+    
 
 }
 

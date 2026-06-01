@@ -47,9 +47,9 @@ export default function App() {
 
   const updateNetworkStatus = () => {
       setOnline(navigator.onLine);
-    };
+  };
   
-    useEffect(() => {
+  useEffect(() => {
       window.addEventListener("load", updateNetworkStatus);
       window.addEventListener("online", updateNetworkStatus);
       window.addEventListener("offline", updateNetworkStatus);
@@ -59,11 +59,7 @@ export default function App() {
           window.removeEventListener("online", updateNetworkStatus);
           window.removeEventListener("offline", updateNetworkStatus);
       };
-    }, [isOnline]);
-
-
-
-
+  }, [isOnline]);
 
 
   const ProtectedRoute = ({

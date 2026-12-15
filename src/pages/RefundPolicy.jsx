@@ -24,13 +24,13 @@ function RefundPolicy() {
     const handleFetchData=async()=>{
   
         try {
-          const response = await axiosInstance.post(`${baseUrl}/website/getRefundPolicy`,{
+          const response = await axiosInstance.get(`${baseUrl}/refundPolicy/get`,{
               headers: {"Content-Type":"application/json"}})
           if (response.status === SUCCESS) {
            
             // console.log("Response from server:", response.data.data);
-            setData(response.data.data.data)
-            setTemp(DOMPurify.sanitize(response.data.data.data))
+            setData(response.data.data)
+            setTemp(DOMPurify.sanitize(response.data.data))
           } 
         } catch (err) {
           toast.error("Something went wrong !!");
@@ -41,22 +41,21 @@ function RefundPolicy() {
   return (
     <>
       <Header2/>
-      <div className="bg-container">
-        <div className="bg-image"></div>
-        <div className="bg-text">
-          <div className="text-center">
-            <h1 className="title">Refund And Cancellation Policy BetterMyStay</h1>
+      <div className="container-xxl py-5 padding-top-custom padding-bottom-custom" id="locations">
+              <div className="container">
+                <div className="text-center wow fadeInUp" data-wow-delay="0.02s">
+                  <h6 className="section-title bg-white text-center text-primary px-3">
+                    Refund and Cancellation Policy
+                  </h6>
+                  <h1 className="mb-5">Refund Policy Quercus Oak Stays</h1>
+                  <div className="wrapper">
+                  <div dangerouslySetInnerHTML={{ __html: temp }} />
+                </div>
+                </div>
+
+              </div>
           </div>
-          <div className="wrapper">
-            <div dangerouslySetInnerHTML={{ __html: temp }} />
-          </div>
-        </div>
-        <br/>
-        <br/>
-        <br/>
-        <br/>
-      </div>
-  <Footer />
+      <Footer />
     </>
   )
 }

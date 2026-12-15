@@ -36,9 +36,21 @@ export default function Footer() {
           const response = await axios.post(`${baseUrl}newsletter/subscribe`, data,{
               headers: {"Content-Type":"application/json"}})
           if (response.status === SUCCESS) {
-            toast.success("Thanks for showing Interest. You have successfully Subscribed to our Newsletter !!");
-            navigate("/")
-          } 
+
+              if(!response?.data?.data?.subscribedAlready &&  response?.data?.data?.subscribed){
+
+                  toast.success("Thanks for showing Interest. You have successfully Subscribed to our Newsletter !!");
+              }
+
+              
+              if(response?.data?.data?.subscribedAlready &&  !response?.data?.data?.subscribed){
+                  toast.error("Email is Already Subscribed to our Newsletter !!");
+              }
+
+               setEmail("")
+               navigate("/")
+
+            } 
         } catch (err) {
           console.log("Error",err)
           toast.error("Unable to Subscribe to our NewsLetter. Please Try Again Later !!");
@@ -80,7 +92,7 @@ export default function Footer() {
               className="btn btn-link" >
                 About Us
             </HashLink>
-{/* 
+
             <HashLink
               smooth
               to={'/privacy-policy'}
@@ -121,7 +133,7 @@ export default function Footer() {
               }
               className="btn btn-link" >
                 Refund & Cancellation Policy
-            </HashLink> */}
+            </HashLink>
 
             <a
               onClick={(e)=>handleContact(e)}

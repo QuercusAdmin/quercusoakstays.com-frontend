@@ -64,31 +64,70 @@ function Login() {
   };
 
 
+  // const inputfocus = (elmnt) => {
+  //   if (elmnt.key === "Delete" || elmnt.key === "Backspace") {
+  //     const next = elmnt.target.tabIndex - 2;
+
+  //     if (next > -1) {
+
+  //       elmnt.target.form.elements[next].focus()
+  //     }
+  //   }
+  //   else {
+     
+  //       const next = elmnt.target.tabIndex;
+  //       if (next < 6) {
+  //         elmnt.target.form.elements[next].focus()
+  //       }
+  //   }
+
+  // }
+
   const inputfocus = (elmnt) => {
+    const current = elmnt.currentTarget;
+
     if (elmnt.key === "Delete" || elmnt.key === "Backspace") {
-      const next = elmnt.target.tabIndex - 2;
-
-      if (next > -1) {
-
-        elmnt.target.form.elements[next].focus()
+      if (current.previousElementSibling) {
+        current.previousElementSibling.focus();
+      }
+    } else if (elmnt.key >= "0" && elmnt.key <= "9") {
+      if (current.nextElementSibling) {
+        current.nextElementSibling.focus();
       }
     }
-    else {
-     
-        const next = elmnt.target.tabIndex;
-        if (next < 6) {
-          elmnt.target.form.elements[next].focus()
-        }
+  };
+
+  const handleKeyDown = (e) => {
+    const allowedKeys = ["Backspace", "Delete", "ArrowLeft", "ArrowRight", "Tab"];
+
+    if (allowedKeys.includes(e.key)) {
+      if ((e.key === "Backspace" || e.key === "Delete") && !e.currentTarget.value) {
+        e.currentTarget.previousElementSibling?.focus();
+      }
+      return;
     }
 
-  }
+    if (!/^[0-9]$/.test(e.key)) {
+      e.preventDefault();
+    }
+  };
 
   const otpHandleChange = (e) => {
     const { name, value } = e.target;
-    setOtpState({
-      ...otpState,
-      [name]: value,
-    });
+    const current = e.currentTarget;
+
+    const cleanVal = value.replace(/[^0-9]/g, "");
+
+    const finalVal = cleanVal ? cleanVal.slice(-1) : "";
+
+    setOtpState((prev) => ({
+      ...prev,
+      [name]: finalVal,
+    }));
+
+    if (finalVal && current.nextElementSibling) {
+      current.nextElementSibling.focus();
+    }
   };
 
   useEffect(()=>{
@@ -333,7 +372,7 @@ function Login() {
                             dig6: "",
                         })
                     toast.success("Login Successfull !!")
-                    navigate('/admin-dashboard')
+                   navigate("/admin-dashboard", { replace: true });
                   }
 
                   else{
@@ -370,6 +409,22 @@ function Login() {
             
               if(response.data.data.expired) {
                 toast.error("OTP Expired !!"); 
+
+                    setEmailDisabled(false);
+                    setPasswordDisabled(false);
+                    setPasswordShown(false);
+                    setRefId(null);
+                    setOtpShown(false);
+                    setOTPTimerResend(false);
+                    setotpExpiredEmail(false);
+                    setOtpState({
+                          dig1: "",
+                          dig2: "",
+                          dig3: "",
+                          dig4: "",
+                          dig5: "",
+                          dig6: "",
+                      })
               }
               else{
                 toast.error("Invalid OTP !!");
@@ -422,131 +477,156 @@ function Login() {
   return (
     <>
       <Header2/>
-        {/* Login Start */}
-        <div className="container-xxl py-5 padding-top-custom">
-          <div className="container">
-            <div className="text-center wow fadeInUp" data-wow-delay="0.1s">
-              <h6 className="section-title bg-white text-center text-primary px-3">
-                Admin Login
-              </h6>
-              <h1 className="mb-5">Admin Console</h1>
-            </div>
-            <div
-                className="col-lg-5 col-md-12 wow fadeInUp"
-                data-wow-delay="0.5s"
+      {/* Login Start */}
+
+{/* Changed: Removed padding-top-custom, reduced py-5 to py-3 */}
+<div className="container-xxl py-5 d-flex align-items-center">
+  <div className="container">
+    {/* Changed: mb-5 reduced to mb-3 on heading */}
+    <div className="text-center wow fadeInUp" data-wow-delay="0.1s">
+      <h6 className="section-title bg-white text-center text-primary px-3">
+        Admin Login
+      </h6>
+      <h1 className="mb-3">Admin Console</h1>
+    </div>
+
+    <div className="row justify-content-center">
+      <div
+        className="col-lg-5 col-md-8 col-sm-10 wow fadeInUp"
+        data-wow-delay="0.5s"
+      >
+        <form onSubmit={handleSubmit}>
+          {/* Changed: mb-4 reduced to mb-3 */}
+          <div className="text-center mb-3">
+            <img src={Logo} alt="Logo" className="custom-form-logo" />
+          </div>
+
+          <div className="mb-3">
+            <label className="custom-label">Email Address</label>
+            <input
+              type="email"
+              disabled={emailDisabled}
+              className="custom-input"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Enter your Email"
+            />
+          </div>
+
+          <div className="mb-3 position-relative">
+            <label className="custom-label">Password</label>
+            <input
+              type={passwordShown ? 'text' : 'password'}
+              className="custom-input"
+              disabled={passwordDisabled}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter your Password"
+            />
+            <span
+              onClick={togglePasswordVisiblity}
+              className={passwordShown ? 'Icon2 cross' : 'Icon2'}
+            >
+              {passwordShown ? (
+                <i className="fa fa-eye"></i>
+              ) : (
+                <i className="fa fa-eye-slash" aria-hidden="true"></i>
+              )}
+            </span>
+          </div>
+          {
+            !otpShown &&
+
+              <div
+                className="mb-2 text-end text-decoration-underline"
+                role="button"
+                onClick={() => navigate('/forget-password')}
               >
-                <form >
-                  
-                  <div className="text-center mb-4">
-                    <img src={Logo} alt="Logo" className="custom-form-logo" />
-                  </div>
+                <label className="custom-label4" style={{ cursor: 'pointer' }}>
+                  Forget Password ? No Worries We are Here !
+                </label>
+              </div>
 
-                  <div className="mb-3">
-                    <label className="custom-label">Email Address</label>
-                    <input
-                      type="email"
-                      disabled={emailDisabled}
-                      className="custom-input"
-                      value={email}
-                      onChange={(e)=>setEmail(e.target.value)}
-                      placeholder="Enter your Email"
-                    />
-                  </div>
+          }
+          {
+            otpShown &&
 
-                  <div className="mb-3">
-                    <label className="custom-label">Password</label>
-                    <input
-                      type={passwordShown ? 'text' : 'password'}
-                      className="custom-input"
-                      disabled={passwordDisabled}
-                      value={password}
-                      onChange={(e)=>setPassword(e.target.value)}
-                      placeholder="Enter your Password"
-                    />
-                    <span
-                      onClick={togglePasswordVisiblity}
-                      className={passwordShown ? 'Icon2 cross' : 'Icon2'}>
-                      {passwordShown ? (
-                        <i className="fa fa-eye"></i>
-                      ) : (
-                        <i className="fa fa-eye-slash" aria-hidden="true"></i>
-                      )}
-                    </span>
-                  </div>
+              <div className="mb-4"></div>
 
+          }
 
+          <button disabled={otpShown} type="submit" className="custom-btn w-100">
+            Login
+          </button>
+        </form>
 
-                  <div className="mb-2 text-end text-decoration-underline" onClick={(e)=>{navigate('/forget-password')}}>
-                    <label className="custom-label4">Forget Password ? No Worries We are Here !</label>
-                  </div>
-             
+        {otpShown && refId && (
+          <div
+            className="bg-white p-4 p-md-5 rounded-4 shadow-sm border mx-auto mt-4"
+            style={{ maxWidth: '500px' }}
+            id="otp"
+          >
+            <h3 className="fw-bold text-center mb-2">Please Enter 6-digit OTP</h3>
+            <p className="text-muted text-center small mb-1">
+              Please enter 6 digit OTP Verification Code Received on your Email Address.
+            </p>
+            <p className="text-center fw-bold text-primary mb-4">
+              {protect_email(email)}
+            </p>
 
-                  <button onClick={(e)=>{handleSubmit(e)}} className="custom-btn">
-                    Login
-                  </button> 
-                  
-                  { otpShown && refId &&
+            <div className="form-group">
+              <div className="d-flex justify-content-center gap-2 mb-4">
+                {[1, 2, 3, 4, 5, 6].map((num) => (
+                  <input
+                    key={num}
+                    value={otpState[`dig${num}`]}
+                    name={`dig${num}`}
+                    onChange={otpHandleChange}
+                    type="text"
+                    autoFocus={num === 1}
+                    tabIndex={num}
+                    maxLength="1"
+                    // onKeyUp={(e) => inputfocus(e)}
+                    onKeyDown={handleKeyDown}
+                    className="form-control form-control-lg text-center fw-bold border-2"
+                    style={{
+                      width: '50px',
+                      height: '50px',
+                      borderColor: '#e0e0e0',
+                      fontSize: '1.25rem',
+                    }}
+                  />
+                ))}
+              </div>
 
-
-                    <form className="bg-white p-4 p-md-5 rounded-4 shadow-sm border mx-auto mt-4" style={{ maxWidth: '500px' }} id='otp'>
-                        <h3 className="fw-bold text-center mb-2">Please Enter 6-digit OTP</h3>
-                        <p className="text-muted text-center small mb-1">
-                            Please enter 6 digit OTP Verification Code Received on your Email Address.
-                        </p>
-                        <p className="text-center fw-bold text-primary mb-4">{protect_email(email)}</p>
-
-                        <div className="form-group">
-                            <div className="d-flex justify-content-center gap-2 mb-4">
-                                {[1, 2, 3, 4, 5, 6].map((num) => (
-                                    <input
-                                        key={num}
-                                        value={otpState[`dig${num}`]}
-                                        name={`dig${num}`}
-                                        onChange={otpHandleChange}
-                                        type="text"
-                                        autoFocus={num === 1}
-                                        tabIndex={num}
-                                        maxLength="1"
-                                        onKeyUp={e => inputfocus(e)}
-                                        className="form-control form-control-lg text-center fw-bold border-2"
-                                        style={{ 
-                                            width: '55px', 
-                                            height: '55px', 
-                                            borderColor: '#e0e0e0',
-                                            fontSize: '1.25rem' 
-                                        }}
-                                    />
-                                ))}
-                            </div>
-
-                            <div className="d-flex justify-content-end mb-4">
-                                <button 
-                                    type="button"
-                                    disabled={!OTPResendTimer} 
-                                    onClick={handleResendOtp}
-                                    className="btn btn-link btn-sm text-decoration-none fw-bold text-warning"
-                                >
-                                    Resend OTP
-                                </button>
-                            </div>
-                        </div>
-
-                        <button 
-                            onClick={handleOTPSubmit} 
-                            className="btn btn-warning w-100 py-3 rounded-pill fw-bold shadow-sm text-uppercase"
-                            style={{ letterSpacing: '1px' }}
-                        > 
-                            Verify OTP
-                        </button>
-                      </form>
-                  }
-
-                </form>
+              <div className="d-flex justify-content-end mb-4">
+                <button
+                  type="button"
+                  disabled={!OTPResendTimer}
+                  onClick={handleResendOtp}
+                  className="btn btn-link btn-sm text-decoration-none fw-bold text-warning"
+                >
+                  Resend OTP
+                </button>
+              </div>
             </div>
-        </div>
-      </div>
 
-        {/* Login End */}
+            <button
+              type="button"
+              onClick={handleOTPSubmit}
+              className="btn btn-warning w-100 py-3 rounded-pill fw-bold shadow-sm text-uppercase"
+              style={{ letterSpacing: '1px', color : 'white' }}
+            >
+              Verify OTP
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</div>
+
+      {/* Login End */}
   <Footer />
     </>
 

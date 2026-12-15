@@ -19,6 +19,7 @@ import { useNavigate } from 'react-router-dom';
 import DashboardAdminPanel from './pages/DashboardAdminPanel.jsx';
 import ForgotPassword from './pages/Forget.jsx';
 import ChangePassword from './pages/ChangePassword.jsx';
+import ErrorBoundary from './pages/ErrorBoundary.js';
 
 import { debugLog, isLoggedIn } from './utils';
 import PropertyList from './pages/PropertyList.jsx';
@@ -70,20 +71,19 @@ export default function App() {
   }) => {
     
     const adminData = JSON.parse(localStorage.getItem("admin"));
-
     
     if (!isLoggedIn(adminType)) {
       return <Navigate to={redirectPath} replace />;
     }
     else{
 
-      let roleManager = adminData?.userType
+      if(role.includes(adminData?.userType)){
 
-      if(role.includes(roleManager)){
         return children ? children : <Outlet />;
       }
       else{
-        return <Navigate to={`/admin-dashboard`} replace />;
+        
+         return <Navigate to={redirectPath} replace />;
       }
 
 
@@ -96,10 +96,12 @@ export default function App() {
 
 
   return (
+
+
     <div >
-
-
-        <ToastContainer
+      <ErrorBoundary>
+        
+        <ToastContainer 
           position="top-right"
           autoClose={5000}
           hideProgressBar={false}
@@ -110,12 +112,8 @@ export default function App() {
           draggable
           pauseOnHover
           style={{ marginTop: "2rem", fontSize: "13px" }}
-          />
-
-
-    
-
-            <Routes>  
+        />
+          <Routes>  
                     
               <Route path='/' element={<Home/>}/>
               <Route path='/team' element={<Team/>}/>
@@ -133,16 +131,16 @@ export default function App() {
               <Route path='/team' element={<Team/>}/>
               <Route path="*" element={<Navigate to="/" />} />
               <Route path='/login' element={<Login/>}/>
-              <Route  path="/admin-dashboard" element={<ProtectedRoute adminType={'admin'} role={['admin' ]}><DashboardAdminPanel/> </ProtectedRoute>} />
+              <Route  path="/admin-dashboard" element={<ProtectedRoute adminType={'admin'} role={['admin','developer','subAdmin' ]}><DashboardAdminPanel/> </ProtectedRoute>} />
               <Route path='/change-password' element={<ChangePassword />}/>
               <Route path='/forget-password' element={<ForgotPassword />}/>
 
-            </Routes>
+          </Routes>
 
-            {
-              window.location.pathname!=="/admin-dashboard" &&
+          {
+            window.location.pathname!=="/admin-dashboard" &&
             
-                <div className="action-buttons-container">
+              <div className="action-buttons-container">
                   <a 
                     href={`https://wa.me/${WHATSAPP_CHAT_NUMBER}?text=${encodeURIComponent(WHATSAPP_CHAT_MESSAGE)}`} 
                     className="whatsapp-button" 
@@ -168,11 +166,11 @@ export default function App() {
               
                   }
 
-                </div>
+              </div>
             
-            }
+          }
 
-
+      </ErrorBoundary>
       </div>
   )
 }

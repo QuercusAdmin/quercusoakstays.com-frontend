@@ -11,11 +11,11 @@ let timer;
 axiosInstance.interceptors.request.use(
   (config) => {
     
-    const accessToken = JSON.parse(localStorage.getItem("token"));
+    const accessToken = JSON.parse(localStorage.getItem("admin"))?.jwtToken;
     config.headers['x-api-key'] = AXIOS_APIKEY; 
     if (accessToken) {
       if (config.headers) {
-        config.headers.token = accessToken;
+        config.headers.authorization = accessToken;
     }
   }
     return config;

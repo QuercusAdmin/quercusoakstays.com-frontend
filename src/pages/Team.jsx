@@ -1,57 +1,10 @@
 import React, { useState,useEffect } from "react";
 import Header2 from '../components/Header2.jsx'
 import Footer from '../components/Footer.jsx'
+import { toast } from "react-toastify";
+import axiosInstance from "../axiosInstance.js"
+import { baseUrl, SUCCESS } from "../config/configuration.js";
 
-const TeamDummy = [
-  {
-    "id": 1,
-    "name": "Atinder Pal Singh",
-    "title": "Founder & Director",
-    "experience": "8",
-    "image": "",
-    "socials": {
-      "linkedin": "#",
-      "instagram": "#",
-      "facebook":"#"
-    }
-  },
-  {
-    "id": 2,
-    "name": "Varun Gupta",
-    "title": "Founder & Director",
-    "experience": "8",
-    "image": "",
-    "socials": {
-      "linkedin": "#",
-      "instagram": "#",
-      "facebook":"#"
-    }
-  },
-    {
-    "id": 3,
-    "name": "Mahipal Singh",
-    "title": "Founder & Director",
-    "experience": "5",
-    "image": "",
-    "socials": {
-      "linkedin": "#",
-      "instagram": "#",
-      "facebook":"#"
-    }
-  },
-  {
-    "id": 4,
-    "name": "Swaroop Singh Bhati",
-    "title": "Founder & Director",
-    "experience": "7",
-    "image": "",
-    "socials": {
-      "linkedin": "#",
-      "instagram": "#",
-      "facebook":"#"
-    }
-  }
-];
 
 function Team() {
 
@@ -59,11 +12,32 @@ function Team() {
 
     useEffect(() => {
 
-      setTeam(TeamDummy)
+      
       const element = document.documentElement;
       element.style.scrollBehavior = 'smooth';
       element.scrollTo(0, 0);
     }, []);
+
+
+    
+    useEffect(() => {
+      handleFetchData();
+    }, []);
+
+    const handleFetchData=async()=>{
+  
+        try {
+          const response = await axiosInstance.get(`${baseUrl}/team/get`,{
+              headers: {"Content-Type":"application/json"}})
+          if (response.status === SUCCESS) {
+            setTeam(response.data.data)
+          } 
+        } catch (err) {
+          toast.error("Something went wrong !!");
+        }
+    
+      }
+
 
   return (
     <>

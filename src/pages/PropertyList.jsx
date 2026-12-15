@@ -1181,7 +1181,7 @@ export default function PropertyList() {
                 propertyData.images.length < 10 &&
 
                 <div className="col-md-2 col-4">
-                  <label style={{ height: '150px' }} className="w-100 rounded-3 border-2 border-dashed d-flex align-items-center justify-content-center text-primary bg-light" style={{ height: '100px', cursor: 'pointer', borderStyle: 'dashed' }}>
+                  <label className="w-100 rounded-3 border-2 border-dashed d-flex align-items-center justify-content-center text-primary bg-light" style={{ height: '100px', cursor: 'pointer', borderStyle: 'dashed',  }}>
                     <FiUploadCloud size={24} />
                     <input style={{ height: '150px' }} type="file" multiple className="d-none" onChange={e => uploadToCloudinary(e.target.files)} />
                   </label>

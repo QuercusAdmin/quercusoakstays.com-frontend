@@ -6,6 +6,8 @@ import { toast } from "react-toastify";
 import axiosInstance from "../axiosInstance.js"
 import { baseUrl, SUCCESS } from "../config/configuration.js";
 
+  
+
 function TermsAndCondition() {
 
     const [data, setData] = useState("");
@@ -24,13 +26,12 @@ function TermsAndCondition() {
     const handleFetchData=async()=>{
   
         try {
-          const response = await axiosInstance.post(`${baseUrl}/website/getTermsAndCond`,{
+          const response = await axiosInstance.get(`${baseUrl}/terms/get`,{
               headers: {"Content-Type":"application/json"}})
           if (response.status === SUCCESS) {
-           
-            // console.log("Response from server:", response.data.data);
-            setData(response.data.data.data)
-            setTemp(DOMPurify.sanitize(response.data.data.data))
+            setData(response.data.data)
+            setTemp(DOMPurify.sanitize(response.data.data))
+
           } 
         } catch (err) {
           toast.error("Something went wrong !!");
@@ -41,22 +42,22 @@ function TermsAndCondition() {
   return (
     <>
       <Header2/>
-      <div className="bg-container">
-        <div className="bg-image">
-          <div className="bg-text">
-            <div className="text-center">
-              <h1 className="title">Terms of Use BetterMyStay</h1>
-            </div>
-            <div className="wrapper">
+
+      <div className="container-xxl py-5 padding-top-custom padding-bottom-custom" id="locations">
+          <div className="container">
+            <div className="text-center wow fadeInUp" data-wow-delay="0.02s">
+              <h6 className="section-title bg-white text-center text-primary px-3">
+                Terms Of Use
+              </h6>
+              <h1 className="mb-5">Terms and Conditions Quercus Oak Stays</h1>
+              <div className="wrapper">
               <div dangerouslySetInnerHTML={{ __html: temp }} />
             </div>
+            </div>
+
           </div>
-        </div>
-        <br/>
-        <br/>
-        <br/>
-        <br/>
       </div>
+
   <Footer />
     </>
   )

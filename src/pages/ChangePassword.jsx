@@ -1,4 +1,4 @@
-import React, { useState,useEffect } from "react";
+import React, { useEffect, useRef, useState } from 'react';
 import Header2 from '../components/Header2.jsx'
 import Footer from '../components/Footer.jsx'
 import { toast } from "react-toastify";
@@ -22,6 +22,7 @@ function ChangePassword() {
   const [id,setId]=useState(null);
   const [loader,setLoader]=useState(null);
 
+  const hasChecked = useRef(false);
   
   const togglePasswordVisiblity = () => {
     setPasswordShown(passwordShown ? false : true);
@@ -34,31 +35,36 @@ function ChangePassword() {
   
 
   useEffect(() => {
+    if (hasChecked.current) return;
 
-    const urlDate = location?.search;
-    const urlParams = new URLSearchParams(urlDate);
+    const urlParams = new URLSearchParams(location?.search);
     const idData = urlParams.get('id');
     const tokenData = urlParams.get('token');
 
-    console.log(idData,tokenData)
-    setId(idData)
-    setToken(tokenData)
 
-    checkExpiryLink(tokenData);
-    
-  }, [location]);
+    hasChecked.current = true; // Mark as called
+
+    setId(idData);
+    setToken(tokenData);
+
+    checkExpiryLink(tokenData, idData);
+  }, []);
 
 
-  const checkExpiryLink=async(tokenData)=>{
+  const checkExpiryLink=async(tokenData,idData)=>{
     
       try {
+
+
         let data = { 
-          token  : tokenData
+          token  : tokenData,
+          id : idData
         }
         const response = await axios.post(`${baseUrl}admin/checkExpiry/forgetPassword`,data,{
             headers: {"Content-Type":"application/json" }})
 
         if (response.status === 200) {
+          console.log("response?.data",response?.data)
 
           if(response?.data?.data?.tokenExpire){
 
@@ -128,6 +134,7 @@ function ChangePassword() {
 
       let data={  
         id : id,
+        token :  token,
         newPassword:newPassword,
       }
 
@@ -139,7 +146,7 @@ function ChangePassword() {
 
           toast.success("Password Updated Successfully !!");
 
-          // navigate('/login')
+          navigate('/login')
 
         }
       

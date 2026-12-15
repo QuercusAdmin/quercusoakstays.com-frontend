@@ -12,6 +12,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 .fixed-header-wrapper {
   position: fixed !important;
@@ -525,7 +526,7 @@ body {
     z-index: 0;
     opacity: 1; 
   }
-  
+/*   
   @keyframes slideshow {
     0% {
       background-image: url('../img/1.jpg');
@@ -539,7 +540,27 @@ body {
     100% {
       background-image: url('../img/1.jpg');
     }
+  } */
+
+
+  
+@keyframes slideshow {
+  0%, 100% {
+    background-image: url('../img/1.jpg');
   }
+  20% {
+    background-image: url('../img/2.jpg');
+  }
+  40% {
+    background-image: url('../img/3.jpg');
+  }
+  60% {
+    background-image: url('../img/4.jpg');
+  }
+  80% {
+    background-image: url('../img/5.jpg');
+  }
+}
   
   /* Make sure content appears above the slideshow */
   .hero-header2 > * {
@@ -2160,7 +2181,6 @@ body {
     margin-top: 100px;
     width: 80vw;
     padding: 2rem;
-    background-color: #ffebb4;
     text-align: center;
   }
   
@@ -2184,7 +2204,6 @@ body {
     margin-top: 100px;
     width: 80vw;
     padding: 2rem;
-    background-color: #ffebb4;
     text-align: center;
   }
 
@@ -2198,7 +2217,6 @@ body {
     width: 80vw;
     padding: 2rem;
 
-    /* background-color: #ffebb4; */
     text-align: center;
   }
 
@@ -3232,8 +3250,8 @@ body {
 
 .netScreen {
     position: relative; 
-    width: 125vw; 
-    height: 125vh;
+    width: 100vw; 
+    height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -3253,8 +3271,8 @@ body {
     background-repeat: no-repeat;
     filter: blur(5px); 
     z-index: -1; 
-    width: 100vw; 
-    height: 100vh;
+    width: 125vw; 
+    height: 125vh;
 
 }
 
@@ -3290,14 +3308,16 @@ body {
 .err-msg{
     font-size: 24px;
     font-weight: 800;
+    color: #FFFFFF;
 }
 .err-msg1{
     font-size: 20px;
     margin-top: 8px;
     font-weight: 700;
+    color: #FFFFFF;
 }
 .err-backButton{
-    margin-top: 12px;
+    margin-top: 25px;
 }
 
 .img-logo-parent{

@@ -126,8 +126,6 @@ export default function Home() {
     getConfigurationSettingsCall();
     getGuestTestimonialsCall();
     getGalleryImagesCall();
-    setVideoLink("https://res.cloudinary.com/dp3w8apmx/video/upload/v1778769495/guestexperice_video_wf4mg6.mp4")
-    setThunbnailLink("https://res.cloudinary.com/dp3w8apmx/image/upload/v1778834609/bg-hero_mu7df7.jpg")
   }, []);
 
 
@@ -189,8 +187,11 @@ export default function Home() {
 
           let result = response?.data?.data?.[0]?.amenities
           let result2 = response?.data?.data?.[0]?.stats
+          let result3 = response?.data?.data?.[0]?.experience
           setAmenities(result)
           setStats(result2)
+          setVideoLink(result3?.videoLink)
+          setThunbnailLink(result3?.thumbnailLink)
 
         }
       
@@ -281,6 +282,8 @@ export default function Home() {
 
   function PropertyCard({ property }) {
     const [hovered, setHovered] = useState(false);
+
+
 
     return (
       <div
@@ -392,8 +395,7 @@ export default function Home() {
               bottom: 0,
               left: 0,
               right: 0,
-              background:
-                "linear-gradient(to top, rgba(0,0,0,0.8), transparent)",
+              background:"linear-gradient(to top, rgba(0,0,0,0.8), transparent)",
               padding: "10px 10px 10px",
               display: "flex",
               justifyContent: "space-between",
@@ -425,11 +427,11 @@ export default function Home() {
                   alignItems: "center",
                   gap: "3px",
                   color: "white",
-                  fontSize: "10px"
+                  fontSize: "9px"
                 }}
               >
                 {item.icon}
-                <span>{item.label}</span>
+                <span style={{ fontSize: "9px" }}>{item.label}</span>
               </span>
             ))}
           </div>
@@ -465,7 +467,7 @@ export default function Home() {
           >
             <i className="fa fa-map-marker-alt"></i>{" "}
             {property.locality},{" "}
-            {locations.find((loc) => loc.value === property.location)?.label}
+            {locations.find((loc) => loc.value === property.location?.[0])?.label}
           </div>
 
           <div style={{ marginBottom: "10px" }}>
@@ -716,6 +718,14 @@ export default function Home() {
       top: 0,
       left: 0,
   };
+
+  useEffect(() => {
+  ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg'].forEach((file) => {
+    const img = new Image();
+    img.src = `../img/${file}`;
+  });
+}, []);
+
 
   return (
     <>
@@ -2071,7 +2081,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-        </div> */
+        </div>
 
         {/* Query End */}
       

@@ -230,10 +230,10 @@ function PropertyView() {
     • Email: ${bookingData.email}
     • Phone: ${bookingData.contactNumber}
 
-    PRICE DETAILS
+    ESTIMATED PRICE DETAILS
     • Base Amount: ₹${baseAmount?.toLocaleString('en-IN')}
     ${bookingData.isTaxable && `• Taxes (18%): ₹${tax?.toLocaleString('en-IN')}`}
-    • *Total Amount: ₹${total?.toLocaleString('en-IN')}*
+    • Total Amount: ₹${total?.toLocaleString('en-IN')}
 
     ${bookingData.specialRequests ? `📝 *Special Requests:* ${bookingData.specialRequests}` : ''}
 
@@ -555,7 +555,7 @@ return (
                           <FaMapMarkerAlt className="text-lg" style={{ color: "#b0926a" }} />
                           <span className="text-base font-medium">
                             {" "}{properties?.locality},{" "}
-                            {locations.find((loc) => loc.value === properties?.location)?.label}
+                            {locations.find((loc) => loc.value === properties?.location?.[0])?.label}
                           </span>
                         </div>
 

@@ -24,7 +24,7 @@ function Error() {
                 <h1 className="mb-4">Page Not Found</h1>
                 <p className="mb-4">
                   We’re sorry, the page you have looked for does not exist in our
-                  Website! Maybe go to our Home page!
+                   Website! Maybe go to our Home page!
                 </p>
                 <a className="btn btn-primary rounded-pill py-3 px-5" href="/">
                   Go Back To Home
